@@ -111,15 +111,24 @@ export function RecognitionStrip() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="divide-y divide-[#292D35] border-y border-[#292D35]">
             {featuredWorkshops.map((ws) => (
               <div
                 key={ws.id}
-                className="p-4 rounded-2xl border border-[#292D35] bg-[#181B22]/70 flex flex-col justify-between space-y-3 hover:border-gray-600 transition-colors"
+                className="py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-6 hover:bg-white/[0.015] transition-colors px-1"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="space-y-1 max-w-3xl">
+                  <h4 className="text-sm sm:text-base font-heading font-semibold text-[#F5F5F7] leading-snug">
+                    {ws.title}
+                  </h4>
+                  <p className="text-xs text-[#86868B] leading-relaxed">
+                    {ws.organizer}
+                  </p>
+                </div>
+
+                <div className="flex sm:flex-col sm:items-end items-center justify-between gap-2 shrink-0">
                   <span
-                    className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded border ${
+                    className={`text-[10px] font-mono uppercase px-2.5 py-0.5 rounded border ${
                       ws.level === 'International'
                         ? 'bg-blue-950/40 text-[#57C7F7] border-blue-900/50'
                         : 'bg-emerald-950/40 text-emerald-400 border-emerald-900/50'
@@ -127,18 +136,9 @@ export function RecognitionStrip() {
                   >
                     {ws.level}
                   </span>
-                  <span className="text-[10px] font-mono text-[#86868B]">
+                  <span className="text-[11px] font-mono text-[#86868B]">
                     {ws.dateOrMeta}
                   </span>
-                </div>
-
-                <div>
-                  <h4 className="text-xs sm:text-sm font-heading font-semibold text-[#F5F5F7] leading-snug">
-                    {ws.title}
-                  </h4>
-                  <p className="text-[11px] text-[#86868B] mt-1.5 leading-relaxed">
-                    {ws.organizer}
-                  </p>
                 </div>
               </div>
             ))}
