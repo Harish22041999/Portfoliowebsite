@@ -26,7 +26,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 print:hidden ${
         scrolled
           ? 'bg-white/90 backdrop-blur-md border-b border-[#C8DCEB] py-3.5 shadow-sm'
           : 'bg-[#EFF5FA]/75 backdrop-blur-md py-5 border-b border-[#C8DCEB]/40'

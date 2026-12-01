@@ -11,7 +11,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="py-12 border-t border-[#C8DCEB] bg-white text-xs text-[#486581]">
+    <footer className="py-12 border-t border-[#C8DCEB] bg-white text-xs text-[#486581] print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-[#E4EEF7]">
