@@ -513,7 +513,7 @@ function EarthLoadingCard() {
   }, []);
 
   return (
-    <div className="w-full h-[400px] sm:h-[480px] lg:h-[520px] xl:h-[580px] flex items-center justify-center p-4">
+    <div className="w-full h-[450px] sm:h-[550px] lg:h-full lg:min-h-[720px] flex items-center justify-center p-4">
       <div className="w-72 max-w-[85vw] p-6 rounded-2xl border border-[#DDD6EC] bg-white/95 backdrop-blur-md space-y-3.5 shadow-xl">
         <div className="flex items-center justify-between text-xs font-mono">
           <span className="text-[#6D678A] uppercase tracking-wider text-[11px]">Loading 3D Earth</span>
@@ -558,16 +558,27 @@ export function RealisticEarth() {
 
   return (
     <div
-      className="relative w-full h-[400px] sm:h-[480px] lg:h-[520px] xl:h-[580px] select-none overflow-hidden flex items-center justify-center pointer-events-none"
+      className="relative w-full h-[450px] sm:h-[550px] lg:h-full lg:min-h-[720px] xl:min-h-[820px] select-none overflow-hidden flex items-center justify-center pointer-events-none"
       role="img"
       aria-label="Natural photorealistic 3D Earth observation visualization with orbiting satellites and deep space galaxies"
     >
-      {/* Subtle cosmic glow behind the Earth */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-[#6D28D9]/15 blur-3xl pointer-events-none" />
+      {/* 1. Seamless Left-to-Right Fade from Horizon Indigo (#F2F0F7) into Cosmic Indigo */}
+      <div className="hidden lg:block absolute inset-y-0 left-0 w-36 lg:w-56 xl:w-72 bg-gradient-to-r from-[#F2F0F7] via-[#F2F0F7]/80 to-transparent pointer-events-none z-10" />
 
-      <div className="w-full h-full flex items-center justify-center">
+      {/* 2. Soft top and bottom fade gradients so it blends into the page flow */}
+      <div className="hidden lg:block absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#F2F0F7] via-[#F2F0F7]/45 to-transparent pointer-events-none z-10" />
+      <div className="hidden lg:block absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F2F0F7] via-[#F2F0F7]/45 to-transparent pointer-events-none z-10" />
+
+      {/* 3. Canvas with CSS horizontal fade mask for ultra-smooth edge blending */}
+      <div
+        className="w-full h-full flex items-center justify-center"
+        style={{
+          maskImage: 'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.85) 28%, black 45%)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.85) 28%, black 45%)',
+        }}
+      >
         <Canvas
-          camera={{ position: [0, 0.05, 5.4], fov: 42 }}
+          camera={{ position: [0.15, 0.05, 5.3], fov: 42 }}
           dpr={[1, 1.75]}
           gl={{
             antialias: true,

@@ -23,7 +23,7 @@ function EarthLoadingBar() {
   }, []);
 
   return (
-    <div className="w-full h-[400px] sm:h-[480px] lg:h-[520px] xl:h-[580px] flex items-center justify-center p-4">
+    <div className="w-full h-[450px] sm:h-[550px] lg:h-full lg:min-h-[720px] flex items-center justify-center p-4">
       <div className="w-72 max-w-[85vw] p-6 rounded-2xl border border-[#DDD6EC] bg-white/95 backdrop-blur-sm space-y-3.5 shadow-xl">
         <div className="flex items-center justify-between text-xs font-mono">
           <span className="text-[#6D678A] uppercase tracking-wider text-[11px]">Loading 3D Earth</span>
@@ -62,11 +62,16 @@ export function HeroSection() {
       {/* Soft radial indigo ambiance */}
       <div className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#6D28D9]/[0.07] rounded-full blur-3xl pointer-events-none" />
 
+      {/* Original Full Right-Half 3D Earth Container with seamless left-to-right fade */}
+      <div className="hidden lg:flex absolute top-0 right-0 bottom-0 w-[52vw] xl:w-[55vw] h-full z-0 items-center justify-center pointer-events-none overflow-hidden bg-gradient-to-br from-[#1C1635] via-[#161229] to-[#0E0B1D]">
+        <RealisticEarth />
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto z-10 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          {/* Left Column: Crisp Editorial Typography */}
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-6 sm:space-y-7 z-20">
+          {/* Left Column: Striking Editorial Typography */}
+          <div className="lg:col-span-7 xl:col-span-6 flex flex-col justify-center space-y-6 sm:space-y-8 z-20 pointer-events-auto py-4 sm:py-8">
             
             {/* Small subtle label */}
             <div className="flex items-center space-x-2">
@@ -75,15 +80,15 @@ export function HeroSection() {
               </span>
             </div>
 
-            {/* Tight, balanced Headline */}
-            <div>
+            {/* Balanced Headline */}
+            <div className="space-y-3">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-heading font-black tracking-tight text-[#1E1B2E] leading-[1.05]">
                 Spatial Intelligence, Built for Earth.
               </h1>
             </div>
 
             {/* Supporting Text */}
-            <p className="text-base sm:text-lg lg:text-xl text-[#3D3759] font-normal leading-relaxed max-w-xl">
+            <p className="text-lg sm:text-xl lg:text-2xl text-[#3D3759] font-normal leading-relaxed max-w-xl">
               Geospatial digital twins, 3D hydrodynamics, and Earth-observation pipelines—bridging deep satellite science with high-performance web graphics.
             </p>
 
@@ -103,7 +108,7 @@ export function HeroSection() {
             </div>
 
             {/* Clean Apple-style CTA Buttons */}
-            <div className="pt-2 flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="pt-3 flex flex-wrap items-center gap-3 sm:gap-4">
               <Link
                 href="#work"
                 className="inline-flex items-center space-x-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#5B21B6] hover:bg-[#6D28D9] text-white shadow-md shadow-[#5B21B6]/20 transition-all active:scale-95"
@@ -114,7 +119,7 @@ export function HeroSection() {
 
               <Link
                 href="#about"
-                className="inline-flex items-center space-x-2 px-6 py-3.5 rounded-full text-sm font-medium border border-[#DDD6EC] bg-white hover:border-[#6D28D9]/40 text-[#1E1B2E] transition-all shadow-xs"
+                className="inline-flex items-center space-x-2 px-6 py-3.5 rounded-full text-sm font-medium border border-[#DDD6EC] bg-white/90 hover:bg-white hover:border-[#6D28D9]/40 text-[#1E1B2E] transition-all shadow-xs"
               >
                 <span>About Me</span>
                 <ArrowUpRight className="w-4 h-4 text-[#6D678A]" />
@@ -123,20 +128,21 @@ export function HeroSection() {
 
           </div>
 
-          {/* Right Column: Clean Framed Cosmic 3D Earth (fully visible, zero contrast collision) */}
-          <div className="lg:col-span-6 relative">
-            <div className="w-full rounded-3xl overflow-hidden border border-[#DDD6EC] bg-gradient-to-br from-[#1C1635] via-[#130F26] to-[#0B0816] shadow-2xl">
-              <RealisticEarth />
-            </div>
+          {/* Mobile / Tablet 3D Earth (< lg) */}
+          <div className="block lg:hidden relative w-full flex items-center justify-center pointer-events-none z-10 rounded-3xl overflow-hidden bg-[#161229] border border-[#DDD6EC] shadow-xl">
+            <RealisticEarth />
           </div>
+
+          {/* Desktop Spacer */}
+          <div className="hidden lg:block lg:col-span-5 xl:col-span-6 pointer-events-none" />
 
         </div>
       </div>
 
       {/* Three Clean, High-Contrast Credibility Indicators Below Hero */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-10 z-20 relative">
-        <div className="rounded-2xl bg-white/95 border border-[#DDD6EC] px-5 py-4 sm:px-6 sm:py-5 shadow-xs">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-4 text-xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-12 z-20 relative">
+        <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-[#DDD6EC] px-5 py-4 sm:px-6 sm:py-5 shadow-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 text-xs">
             
             <div className="flex items-center space-x-3 text-[#3D3759]">
               <div className="w-8 h-8 rounded-full bg-[#EDE9FE] border border-[#DDD6EC] flex items-center justify-center shrink-0">
