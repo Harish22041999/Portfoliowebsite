@@ -93,7 +93,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className="dark scroll-smooth" style={{ colorScheme: 'dark' }} suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" style={{ colorScheme: 'light' }} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -104,14 +104,14 @@ export default function RootLayout({
             __html: `
               try {
                 localStorage.removeItem('theme');
-                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('dark');
               } catch (e) {}
             `,
           }}
         />
       </head>
       <body
-        className="antialiased bg-[#08090B] text-[#D2D2D7] selection:bg-[#5AC8FA] selection:text-black min-h-screen flex flex-col font-sans"
+        className="antialiased bg-[#F2F0F7] text-[#3D3759] selection:bg-[#6D28D9] selection:text-white min-h-screen flex flex-col font-sans"
       >
         <Navbar />
         <main className="flex-grow">{children}</main>

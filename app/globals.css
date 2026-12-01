@@ -3,29 +3,16 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --bg-primary: #08090B;
-  --bg-secondary: #101217;
-  --bg-elevated: #181B22;
-  --text-headline: #F5F5F7;
-  --text-body: #D2D2D7;
-  --text-secondary: #86868B;
-  --accent: #57C7F7;
-  --border: #292D35;
-  --grid-line: rgba(255, 255, 255, 0.025);
-}
-
-.dark {
-  color-scheme: dark;
-  --bg-primary: #08090B;
-  --bg-secondary: #101217;
-  --bg-elevated: #181B22;
-  --text-headline: #F5F5F7;
-  --text-body: #D2D2D7;
-  --text-secondary: #86868B;
-  --accent: #57C7F7;
-  --border: #292D35;
-  --grid-line: rgba(255, 255, 255, 0.025);
+  color-scheme: light;
+  --bg-primary: #F2F0F7;
+  --bg-secondary: #EAE6F4;
+  --bg-elevated: #FFFFFF;
+  --text-headline: #1E1B2E;
+  --text-body: #3D3759;
+  --text-secondary: #6D678A;
+  --accent: #6D28D9;
+  --border: #DDD6EC;
+  --grid-line: rgba(109, 40, 217, 0.045);
 }
 
 html {
@@ -72,12 +59,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(128, 128, 128, 0.2);
+  background: rgba(109, 40, 217, 0.22);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(128, 128, 128, 0.35);
+  background: rgba(109, 40, 217, 0.4);
 }
 
 /* Clean focus visible ring */

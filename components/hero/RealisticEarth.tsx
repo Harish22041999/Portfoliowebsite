@@ -514,21 +514,21 @@ function EarthLoadingCard() {
 
   return (
     <div className="w-full h-[450px] sm:h-[550px] lg:h-full lg:min-h-[720px] flex items-center justify-center p-4">
-      <div className="w-72 max-w-[85vw] p-6 rounded-2xl border border-[#292D35] bg-[#101217]/85 backdrop-blur-md space-y-3.5 shadow-2xl">
+      <div className="w-72 max-w-[85vw] p-6 rounded-2xl border border-[#DDD6EC] bg-white/95 backdrop-blur-md space-y-3.5 shadow-xl">
         <div className="flex items-center justify-between text-xs font-mono">
-          <span className="text-[#86868B] uppercase tracking-wider text-[11px]">Loading 3D Earth</span>
-          <span className="text-[#57C7F7] font-bold">{percent}%</span>
+          <span className="text-[#6D678A] uppercase tracking-wider text-[11px]">Loading 3D Earth</span>
+          <span className="text-[#6D28D9] font-bold">{percent}%</span>
         </div>
         
         {/* Progress Bar */}
-        <div className="w-full h-1.5 bg-[#181B22] rounded-full overflow-hidden border border-[#292D35]">
+        <div className="w-full h-1.5 bg-[#EAE6F4] rounded-full overflow-hidden border border-[#DDD6EC]">
           <div
-            className="h-full bg-gradient-to-r from-[#0071E3] to-[#57C7F7] rounded-full transition-all duration-100 ease-out shadow-[0_0_10px_rgba(87,199,247,0.6)]"
+            className="h-full bg-gradient-to-r from-[#5B21B6] to-[#7C3AED] rounded-full transition-all duration-100 ease-out"
             style={{ width: `${percent}%` }}
           />
         </div>
 
-        <div className="text-[10px] font-mono text-gray-500 flex justify-between">
+        <div className="text-[10px] font-mono text-[#6D678A] flex justify-between">
           <span>INITIALIZING SPATIAL TWIN</span>
           <span>NASA BLUE MARBLE</span>
         </div>
@@ -562,12 +562,12 @@ export function RealisticEarth() {
       role="img"
       aria-label="Natural photorealistic 3D Earth observation visualization with orbiting satellites and deep space galaxies"
     >
-      {/* 1. Seamless Left-to-Right Fade Gradient Overlay */}
-      <div className="absolute inset-y-0 left-0 w-32 sm:w-56 lg:w-72 xl:w-96 bg-gradient-to-r from-[#08090B] via-[#08090B]/85 to-transparent pointer-events-none z-10" />
+      {/* 1. Seamless Left-to-Right Fade from Horizon Indigo (#F2F0F7) into Cosmic Indigo */}
+      <div className="hidden lg:block absolute inset-y-0 left-0 w-40 lg:w-64 xl:w-80 bg-gradient-to-r from-[#F2F0F7] via-[#F2F0F7]/75 to-transparent pointer-events-none z-10" />
 
-      {/* 2. Soft top and bottom fade gradients so it blends into the page flow */}
-      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#08090B] via-[#08090B]/60 to-transparent pointer-events-none z-10" />
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#08090B] via-[#08090B]/60 to-transparent pointer-events-none z-10" />
+      {/* 2. Soft top and bottom Horizon Indigo edge fades on desktop */}
+      <div className="hidden lg:block absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#F2F0F7] via-[#F2F0F7]/40 to-transparent pointer-events-none z-10" />
+      <div className="hidden lg:block absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F2F0F7] via-[#F2F0F7]/45 to-transparent pointer-events-none z-10" />
 
       {/* 3. Canvas with CSS horizontal fade mask for ultra-smooth edge blending */}
       <div

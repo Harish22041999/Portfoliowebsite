@@ -84,7 +84,7 @@ export function ProjectVideoPlayer({
 
   return (
     <div
-      className="relative rounded-2xl sm:rounded-3xl border border-[#E5E5E7] dark:border-[#292D35] bg-black overflow-hidden shadow-2xl group select-none"
+      className="relative rounded-2xl sm:rounded-3xl border border-[#DDD6EC] bg-[#161229] overflow-hidden shadow-xl group select-none"
       onMouseEnter={() => setShowControls(true)}
       onMouseLeave={() => setShowControls(false)}
     >
@@ -101,7 +101,7 @@ export function ProjectVideoPlayer({
           </span>
         </div>
 
-        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wider uppercase bg-white/10 backdrop-blur-md text-[#57C7F7] border border-white/15">
+        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wider uppercase bg-white/10 backdrop-blur-md text-[#C4B5FD] border border-white/15">
           {badge}
         </span>
       </div>
@@ -141,7 +141,7 @@ export function ProjectVideoPlayer({
           onClick={handleSeek}
         >
           <div
-            className="h-full bg-[#0071E3] dark:bg-[#57C7F7] rounded-full transition-all duration-100"
+            className="h-full bg-[#7C3AED] rounded-full transition-all duration-100"
             style={{ width: `${progress}%` }}
           />
         </div>
