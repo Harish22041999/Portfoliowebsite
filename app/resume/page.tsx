@@ -6,7 +6,8 @@ import { ArrowLeft, Printer, Download, Mail, Phone, MapPin, Award, CheckCircle2,
 import { personalData } from '@/data/personal';
 import { experienceData } from '@/data/experience';
 import { expertiseData } from '@/data/expertise';
-import { publicationsData } from '@/data/publications';
+import { publicationsData, submittedManuscripts, popularArticles, reviewerJournals } from '@/data/publications';
+import { internationalWorkshops, nationalWorkshops } from '@/data/workshops';
 
 export default function ResumePage() {
   const handlePrint = () => {
@@ -222,6 +223,78 @@ export default function ResumePage() {
                 </div>
               ))}
             </div>
+
+            {/* Submitted & Working Manuscripts */}
+            <div className="pt-3 space-y-2 text-xs">
+              <h3 className="text-xs font-mono uppercase tracking-wider text-[#86868B] font-semibold">
+                Submitted &amp; First-Author Manuscripts
+              </h3>
+              <ul className="space-y-1.5">
+                {submittedManuscripts.map((ms) => (
+                  <li key={ms.id} className="border-l-2 border-gray-700 pl-3 py-0.5">
+                    <span className="font-semibold text-[#F5F5F7]">{ms.title}</span>
+                    <span className="block text-[11px] text-[#86868B] font-mono">
+                      {ms.statusNote ?? ms.journal}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Popular Articles */}
+            <div className="pt-3 space-y-2 text-xs">
+              <h3 className="text-xs font-mono uppercase tracking-wider text-[#86868B] font-semibold">
+                Popular Articles (E-Magazines)
+              </h3>
+              <ul className="space-y-1">
+                {popularArticles.map((art) => (
+                  <li key={art.id} className="flex items-start space-x-2 text-[#D2D2D7]">
+                    <span className="text-[#5AC8FA] font-bold">•</span>
+                    <span>
+                      <strong>{art.title}</strong> — {art.publication}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* Workshops & Trainings */}
+          <section id="workshops" className="space-y-4">
+            <h2 className="text-sm font-mono uppercase tracking-widest text-[#0071E3] dark:text-[#5AC8FA] font-bold">
+              Workshops &amp; Trainings
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+              <div className="space-y-2.5">
+                <h3 className="text-xs font-mono uppercase tracking-wider text-[#5AC8FA] font-semibold">
+                  International Level
+                </h3>
+                <ul className="space-y-2.5">
+                  {internationalWorkshops.map((ws) => (
+                    <li key={ws.id} className="p-3 rounded-xl border border-gray-800 bg-[#191C22]">
+                      <div className="font-semibold text-[#F5F5F7]">{ws.title}</div>
+                      <div className="text-[11px] text-[#86868B] mt-0.5">{ws.organizer}</div>
+                      <div className="text-[10px] font-mono text-[#5AC8FA] mt-1">{ws.dateOrMeta}</div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="space-y-2.5">
+                <h3 className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                  National Level
+                </h3>
+                <ul className="space-y-2.5">
+                  {nationalWorkshops.map((ws) => (
+                    <li key={ws.id} className="p-3 rounded-xl border border-gray-800 bg-[#191C22]">
+                      <div className="font-semibold text-[#F5F5F7]">{ws.title}</div>
+                      <div className="text-[11px] text-[#86868B] mt-0.5">{ws.organizer}</div>
+                      <div className="text-[10px] font-mono text-emerald-400 mt-1">{ws.dateOrMeta}</div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </section>
 
           {/* Honors & Leadership */}
@@ -244,7 +317,7 @@ export default function ResumePage() {
               </li>
               <li className="flex items-center space-x-2">
                 <span className="text-[#0071E3] dark:text-[#5AC8FA] font-bold">•</span>
-                <span><strong>Peer Reviewer:</strong> International Earth Observation and Remote Sensing Journals.</span>
+                <span><strong>Peer Reviewer:</strong> {reviewerJournals.join('; ')}.</span>
               </li>
             </ul>
           </section>

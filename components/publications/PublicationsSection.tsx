@@ -7,7 +7,6 @@ import { publishedArticles, submittedManuscripts } from '@/data/publications';
 
 export function PublicationsSection() {
   const [activeTab, setActiveTab] = useState<'published' | 'submitted'>('published');
-  const [showSubmitted, setShowSubmitted] = useState(false);
 
   return (
     <section id="publications" className="py-24 sm:py-32 border-b border-[#E5E5E7] dark:border-[#292D35] relative">
@@ -49,7 +48,7 @@ export function PublicationsSection() {
                   : 'text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
               }`}
             >
-              Submitted Manuscripts ({submittedManuscripts.length})
+              Manuscripts ({submittedManuscripts.length})
             </button>
           </div>
         </div>
@@ -71,6 +70,9 @@ export function PublicationsSection() {
                     </span>
                     <span className="text-xs font-heading font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                       {article.journal}
+                      {article.citation ? (
+                        <span className="text-[#86868B] font-normal"> · {article.citation}</span>
+                      ) : null}
                     </span>
                     <span className="text-[10px] font-mono text-[#86868B]">
                       {article.category}
@@ -115,56 +117,69 @@ export function PublicationsSection() {
             ))}
           </div>
         ) : (
-          /* SUBMITTED MANUSCRIPTS VIEW (Clearly Distinguishing Work Under Review) */
+          /* SUBMITTED & WORKING MANUSCRIPTS VIEW */
           <div className="divide-y divide-[#E5E5E7] dark:divide-[#292D35] border-y border-[#E5E5E7] dark:border-[#292D35]">
             <div className="py-4 px-2 text-xs font-mono text-[#86868B] flex items-center space-x-2 bg-amber-500/5 rounded-t-xl">
               <Clock className="w-3.5 h-3.5 text-amber-500" />
-              <span>The following manuscripts are actively undergoing scholarly peer review:</span>
+              <span>Submitted manuscripts under peer review and active first-author research manuscripts:</span>
             </div>
 
-            {submittedManuscripts.map((manuscript) => (
-              <div
-                key={manuscript.id}
-                className="py-7 sm:py-8 group transition-colors hover:bg-black/[0.015] dark:hover:bg-white/[0.015]"
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline">
-                  
-                  {/* Left: Status & Target Venue */}
-                  <div className="lg:col-span-3 flex lg:flex-col justify-between lg:justify-start items-center lg:items-start gap-1">
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800 font-semibold">
-                      Under Review
-                    </span>
-                    <span className="text-xs font-heading font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] pt-1">
-                      {manuscript.journal}
-                    </span>
-                    <span className="text-[10px] font-mono text-[#86868B]">
-                      {manuscript.category}
-                    </span>
-                  </div>
-
-                  {/* Center: Title & Authors */}
-                  <div className="lg:col-span-7 space-y-1.5">
-                    <h3 className="text-lg sm:text-xl font-heading font-bold text-[#1D1D1F] dark:text-[#F5F5F7] leading-snug">
-                      {manuscript.title}
-                    </h3>
-                    <p className="text-xs text-[#86868B] leading-relaxed">
-                      {manuscript.authors}
-                    </p>
-                    <div className="text-[11px] font-mono text-amber-600 dark:text-amber-400 pt-0.5">
-                      Status: Submitted · Double-Blind Peer Review
+            {submittedManuscripts.map((manuscript) => {
+              const isSubmitted = manuscript.status === 'Under Review';
+              return (
+                <div
+                  key={manuscript.id}
+                  className="py-7 sm:py-8 group transition-colors hover:bg-black/[0.015] dark:hover:bg-white/[0.015]"
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-baseline">
+                    
+                    {/* Left: Status & Target Venue */}
+                    <div className="lg:col-span-3 flex lg:flex-col justify-between lg:justify-start items-center lg:items-start gap-1">
+                      <span
+                        className={`px-2 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase font-semibold border ${
+                          isSubmitted
+                            ? 'bg-amber-950/40 text-amber-400 border-amber-800'
+                            : 'bg-blue-950/40 text-[#57C7F7] border-blue-900/50'
+                        }`}
+                      >
+                        {manuscript.status}
+                      </span>
+                      <span className="text-xs font-heading font-semibold text-[#F5F5F7] pt-1">
+                        {manuscript.journal}
+                      </span>
+                      <span className="text-[10px] font-mono text-[#86868B]">
+                        {manuscript.category}
+                      </span>
                     </div>
-                  </div>
 
-                  {/* Right: In-Review Indicator */}
-                  <div className="lg:col-span-2 flex lg:justify-end items-center pt-2 lg:pt-0">
-                    <span className="text-xs font-mono text-[#86868B] px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800">
-                      Pre-Publication
-                    </span>
-                  </div>
+                    {/* Center: Title & Authors */}
+                    <div className="lg:col-span-7 space-y-1.5">
+                      <h3 className="text-lg sm:text-xl font-heading font-bold text-[#F5F5F7] leading-snug">
+                        {manuscript.title}
+                      </h3>
+                      <p className="text-xs text-[#86868B] leading-relaxed">
+                        {manuscript.authors}
+                      </p>
+                      <div
+                        className={`text-[11px] font-mono pt-0.5 ${
+                          isSubmitted ? 'text-amber-400' : 'text-[#57C7F7]'
+                        }`}
+                      >
+                        {manuscript.statusNote ?? manuscript.doi}
+                      </div>
+                    </div>
 
+                    {/* Right: In-Review / Pre-Publication Indicator */}
+                    <div className="lg:col-span-2 flex lg:justify-end items-center pt-2 lg:pt-0">
+                      <span className="text-xs font-mono text-[#86868B] px-3 py-1 rounded-full bg-gray-800">
+                        Pre-Publication
+                      </span>
+                    </div>
+
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
 
