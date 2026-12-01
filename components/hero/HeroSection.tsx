@@ -57,21 +57,20 @@ const RealisticEarth = dynamic(
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-[94vh] flex flex-col justify-between pt-28 sm:pt-32 pb-10 overflow-hidden bg-[#F2F0F7]">
+    <section
+      className="relative min-h-[94vh] flex flex-col justify-between pt-28 sm:pt-32 pb-10 overflow-hidden bg-[linear-gradient(180deg,#F2F0F7_0%,#EDE9FE_46%,#5B4399_76%,#161229_100%)] lg:bg-[linear-gradient(106deg,#F2F0F7_0%,#EDE9FE_38%,#5B4399_68%,#161229_100%)]"
+    >
       
-      {/* Soft radial indigo ambiance */}
-      <div className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#6D28D9]/[0.07] rounded-full blur-3xl pointer-events-none" />
-
-      {/* Original Full Right-Half 3D Earth Container with seamless left-to-right fade */}
-      <div className="hidden lg:flex absolute top-0 right-0 bottom-0 w-[52vw] xl:w-[55vw] h-full z-0 items-center justify-center pointer-events-none overflow-hidden bg-gradient-to-br from-[#1C1635] via-[#161229] to-[#0E0B1D]">
+      {/* Smooth Sky Blend 3D Earth Container (transparent over unified twilight sky gradient) */}
+      <div className="hidden lg:flex absolute top-0 right-0 bottom-0 w-[56vw] xl:w-[58vw] h-full z-0 items-center justify-center pointer-events-none overflow-hidden bg-transparent">
         <RealisticEarth />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto z-10 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          {/* Left Column: Striking Editorial Typography */}
-          <div className="lg:col-span-7 xl:col-span-6 flex flex-col justify-center space-y-6 sm:space-y-8 z-20 pointer-events-auto py-4 sm:py-8">
+          {/* Left Column: Crisp Editorial Typography */}
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-6 sm:space-y-8 z-20 pointer-events-auto py-4 sm:py-8">
             
             {/* Small subtle label */}
             <div className="flex items-center space-x-2">
@@ -88,7 +87,7 @@ export function HeroSection() {
             </div>
 
             {/* Supporting Text */}
-            <p className="text-lg sm:text-xl lg:text-2xl text-[#3D3759] font-normal leading-relaxed max-w-xl">
+            <p className="text-lg sm:text-xl text-[#2E2847] font-normal leading-relaxed max-w-xl">
               Geospatial digital twins, 3D hydrodynamics, and Earth-observation pipelines—bridging deep satellite science with high-performance web graphics.
             </p>
 
@@ -101,7 +100,7 @@ export function HeroSection() {
                 <div className="font-heading font-bold text-base sm:text-lg text-[#1E1B2E]">
                   {personalData.name}
                 </div>
-                <div className="text-xs text-[#6D678A] font-mono">
+                <div className="text-xs text-[#4C456B] font-mono">
                   PhD in Remote Sensing &amp; GIS · Senior GIS Analyst
                 </div>
               </div>
@@ -111,7 +110,7 @@ export function HeroSection() {
             <div className="pt-3 flex flex-wrap items-center gap-3 sm:gap-4">
               <Link
                 href="#work"
-                className="inline-flex items-center space-x-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#5B21B6] hover:bg-[#6D28D9] text-white shadow-md shadow-[#5B21B6]/20 transition-all active:scale-95"
+                className="inline-flex items-center space-x-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#5B21B6] hover:bg-[#6D28D9] text-white shadow-md shadow-[#5B21B6]/25 transition-all active:scale-95"
               >
                 <span>Explore Work</span>
                 <ArrowDown className="w-4 h-4" />
@@ -119,7 +118,7 @@ export function HeroSection() {
 
               <Link
                 href="#about"
-                className="inline-flex items-center space-x-2 px-6 py-3.5 rounded-full text-sm font-medium border border-[#DDD6EC] bg-white/90 hover:bg-white hover:border-[#6D28D9]/40 text-[#1E1B2E] transition-all shadow-xs"
+                className="inline-flex items-center space-x-2 px-6 py-3.5 rounded-full text-sm font-medium border border-[#DDD6EC] bg-white/95 hover:bg-white hover:border-[#6D28D9]/40 text-[#1E1B2E] transition-all shadow-xs"
               >
                 <span>About Me</span>
                 <ArrowUpRight className="w-4 h-4 text-[#6D678A]" />
@@ -129,19 +128,19 @@ export function HeroSection() {
           </div>
 
           {/* Mobile / Tablet 3D Earth (< lg) */}
-          <div className="block lg:hidden relative w-full flex items-center justify-center pointer-events-none z-10 rounded-3xl overflow-hidden bg-[#161229] border border-[#DDD6EC] shadow-xl">
+          <div className="block lg:hidden relative w-full flex items-center justify-center pointer-events-none z-10">
             <RealisticEarth />
           </div>
 
           {/* Desktop Spacer */}
-          <div className="hidden lg:block lg:col-span-5 xl:col-span-6 pointer-events-none" />
+          <div className="hidden lg:block lg:col-span-6 pointer-events-none" />
 
         </div>
       </div>
 
       {/* Three Clean, High-Contrast Credibility Indicators Below Hero */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-12 z-20 relative">
-        <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-[#DDD6EC] px-5 py-4 sm:px-6 sm:py-5 shadow-sm">
+        <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-[#DDD6EC] px-5 py-4 sm:px-6 sm:py-5 shadow-md">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 text-xs">
             
             <div className="flex items-center space-x-3 text-[#3D3759]">

@@ -547,23 +547,16 @@ export function RealisticEarth() {
 
   return (
     <div
-      className="relative w-full h-[450px] sm:h-[550px] lg:h-full lg:min-h-[720px] xl:min-h-[820px] select-none overflow-hidden flex items-center justify-center pointer-events-none"
+      className="relative w-full h-[440px] sm:h-[520px] lg:h-full lg:min-h-[720px] xl:min-h-[820px] select-none overflow-hidden flex items-center justify-center pointer-events-none"
       role="img"
       aria-label="Natural photorealistic 3D Earth observation visualization with orbiting satellites and deep space galaxies"
     >
-      {/* 1. Seamless Left-to-Right Fade from Horizon Indigo (#F2F0F7) into Cosmic Indigo */}
-      <div className="hidden lg:block absolute inset-y-0 left-0 w-36 lg:w-56 xl:w-72 bg-gradient-to-r from-[#F2F0F7] via-[#F2F0F7]/80 to-transparent pointer-events-none z-10" />
-
-      {/* 2. Soft top and bottom fade gradients so it blends into the page flow */}
-      <div className="hidden lg:block absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#F2F0F7] via-[#F2F0F7]/45 to-transparent pointer-events-none z-10" />
-      <div className="hidden lg:block absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F2F0F7] via-[#F2F0F7]/45 to-transparent pointer-events-none z-10" />
-
-      {/* 3. Canvas with CSS horizontal fade mask for ultra-smooth edge blending */}
+      {/* Gentle left-edge transparency mask so Earth, stars & galaxies dissolve into Smooth Sky Blend */}
       <div
         className="w-full h-full flex items-center justify-center"
         style={{
-          maskImage: 'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.85) 28%, black 45%)',
-          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.85) 28%, black 45%)',
+          maskImage: 'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 14%, black 34%)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.45) 14%, black 34%)',
         }}
       >
         <Canvas
