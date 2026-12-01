@@ -113,13 +113,14 @@ function SatelliteModel({ color }: { color: string }) {
   );
 }
 
-// Delicate orbit path with an orbiting 3D satellite model oriented tangentially along the velocity vector
+// Delicate orbit path with an orbiting 3D satellite model and crisp billboard label
 function DelicateOrbit({
   radius,
   inclinationDeg,
   rotationY,
   speed,
   color,
+  label,
   initialAngle = 0,
 }: {
   radius: number;
@@ -127,11 +128,66 @@ function DelicateOrbit({
   rotationY: number;
   speed: number;
   color: string;
+  label: string;
   initialAngle?: number;
 }) {
   const satGroupRef = useRef<THREE.Group>(null);
+  const labelSpriteRef = useRef<THREE.Sprite>(null);
   const angleRef = useRef(initialAngle);
   const inclination = THREE.MathUtils.degToRad(inclinationDeg);
+
+  const labelTexture = useMemo(() => {
+    if (typeof document === 'undefined') return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 128;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Pill container
+      const padX = 28;
+      const pillX = padX;
+      const pillY = 24;
+      const pillW = canvas.width - padX * 2;
+      const pillH = 80;
+      const r = 40;
+
+      ctx.beginPath();
+      ctx.moveTo(pillX + r, pillY);
+      ctx.lineTo(pillX + pillW - r, pillY);
+      ctx.quadraticCurveTo(pillX + pillW, pillY, pillX + pillW, pillY + r);
+      ctx.lineTo(pillX + pillW, pillY + pillH - r);
+      ctx.quadraticCurveTo(pillX + pillW, pillY + pillH, pillX + pillW - r, pillY + pillH);
+      ctx.lineTo(pillX + r, pillY + pillH);
+      ctx.quadraticCurveTo(pillX, pillY + pillH, pillX, pillY + pillH - r);
+      ctx.lineTo(pillX, pillY + r);
+      ctx.quadraticCurveTo(pillX, pillY, pillX + r, pillY);
+      ctx.closePath();
+
+      ctx.fillStyle = 'rgba(15, 13, 32, 0.82)';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+
+      // Colored indicator dot
+      ctx.beginPath();
+      ctx.arc(pillX + 46, pillY + pillH / 2, 10, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+
+      // Crisp label text
+      ctx.font = '600 40px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+      ctx.fillStyle = '#F8FAFC';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillText(label, pillX + 76, pillY + pillH / 2 + 2);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }, [label, color]);
 
   const lineMesh = useMemo(() => {
     const pts: THREE.Vector3[] = [];
@@ -147,7 +203,7 @@ function DelicateOrbit({
     const mat = new THREE.LineBasicMaterial({
       color,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.22,
       blending: THREE.AdditiveBlending,
     });
     return new THREE.Line(geom, mat);
@@ -155,11 +211,12 @@ function DelicateOrbit({
 
   useFrame((_, delta) => {
     angleRef.current += delta * speed;
+    const theta = angleRef.current;
+    const x = radius * Math.cos(theta);
+    const y = radius * Math.sin(theta) * Math.sin(inclination);
+    const z = radius * Math.sin(theta) * Math.cos(inclination);
+
     if (satGroupRef.current) {
-      const theta = angleRef.current;
-      const x = radius * Math.cos(theta);
-      const y = radius * Math.sin(theta) * Math.sin(inclination);
-      const z = radius * Math.sin(theta) * Math.cos(inclination);
       satGroupRef.current.position.set(x, y, z);
 
       // Calculate tangent velocity vector for realistic flight orientation
@@ -176,6 +233,10 @@ function DelicateOrbit({
       const rotMatrix = new THREE.Matrix4().makeBasis(right, trueUp, forward);
       satGroupRef.current.quaternion.setFromRotationMatrix(rotMatrix);
     }
+
+    if (labelSpriteRef.current) {
+      labelSpriteRef.current.position.set(x * 1.07, y * 1.07 + 0.08, z * 1.07);
+    }
   });
 
   return (
@@ -184,6 +245,15 @@ function DelicateOrbit({
       <group ref={satGroupRef}>
         <SatelliteModel color={color} />
       </group>
+      {labelTexture && (
+        <sprite ref={labelSpriteRef} scale={[0.56, 0.14, 1]}>
+          <spriteMaterial
+            map={labelTexture}
+            transparent
+            depthWrite={false}
+          />
+        </sprite>
+      )}
     </group>
   );
 }
@@ -450,35 +520,38 @@ function PhotorealisticGlobe({ reducedMotion }: { reducedMotion: boolean }) {
         <primitive object={atmosphereMat} />
       </mesh>
 
-      {/* 5. Real 3D Satellite Models Orbiting Earth */}
-      {/* Sentinel-2 Polar Sun-Synchronous (98.6°) with Cyan LED */}
+      {/* 5. Real 3D Satellite Models Orbiting Earth with Mission Labels */}
+      {/* Sentinel Polar Sun-Synchronous (98.6°) */}
       <DelicateOrbit
         radius={2.45}
         inclinationDeg={98.6}
         rotationY={0.9}
-        speed={0.24}
+        speed={0.22}
         color="#57C7F7"
-        initialAngle={0.8}
+        label="Sentinel"
+        initialAngle={0.7}
       />
 
-      {/* Landsat-9 (98.2°) with Green LED */}
+      {/* LandSat Polar Sun-Synchronous (98.2°) */}
       <DelicateOrbit
         radius={2.62}
         inclinationDeg={98.2}
         rotationY={2.1}
-        speed={0.19}
+        speed={0.17}
         color="#30D158"
-        initialAngle={2.6}
+        label="LandSat"
+        initialAngle={2.5}
       />
 
-      {/* ISS Low-Earth Orbit (51.6°) with Amber LED */}
+      {/* MODIS (Terra / Aqua Sun-Synchronous) */}
       <DelicateOrbit
-        radius={2.28}
-        inclinationDeg={51.6}
-        rotationY={-1.2}
-        speed={0.32}
+        radius={2.30}
+        inclinationDeg={82.0}
+        rotationY={-1.1}
+        speed={0.26}
         color="#FF9F0A"
-        initialAngle={4.2}
+        label="MODIS"
+        initialAngle={4.1}
       />
 
     </group>
