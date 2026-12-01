@@ -17,7 +17,7 @@ export const personalData = {
   email: "harish.merode@gmail.com",
   phone: "+91 994 265 8575",
   heroEyebrow: "GEOSPATIAL ENGINEER · RESEARCHER · SPATIAL AI",
-  heroMainHeadline: "Engineering Intelligence for a Changing Planet.",
+  heroMainHeadline: "Spatial Intelligence, Built for Earth.",
   heroSupportingHeadline: "From Satellite Data to Real-World Decisions.",
   heroBiography: "I architect geospatial digital twins, 3D hydrodynamic models, and Earth-observation pipelines—bridging deep satellite science with high-performance web graphics.",
   credentials: [
