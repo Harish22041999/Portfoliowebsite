@@ -81,7 +81,7 @@ export function HeroSection() {
 
             {/* Balanced Display Headline */}
             <div className="space-y-3">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold tracking-tight text-[#0B192C] leading-[1.04]">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-heading font-bold tracking-[-0.025em] text-[#0B192C] leading-[1.06]">
                 Spatial Intelligence, Built for Earth.
               </h1>
             </div>

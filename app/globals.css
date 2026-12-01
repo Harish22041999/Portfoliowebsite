@@ -35,9 +35,13 @@ html {
 body {
   background-color: var(--bg-primary);
   color: var(--text-body);
-  font-family: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
 }
 
 /* Subtle scientific grid background */
