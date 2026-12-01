@@ -4,11 +4,11 @@ import React, { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-// Atmospheric Rim Scattering Shader (Simulating Rayleigh Blue Glow on the Horizon)
+// Atmospheric Rim Scattering Shader (Smooth Rayleigh Blue Glow fading cleanly to zero at outer edge)
 const AtmosphereShader = {
   uniforms: {
-    color: { value: new THREE.Color('#4ea8de') },
-    lightDirection: { value: new THREE.Vector3(5, 3, 5).normalize() },
+    color: { value: new THREE.Color('#60a5fa') },
+    lightDirection: { value: new THREE.Vector3(5.5, 2.5, 4.8).normalize() },
   },
   vertexShader: `
     varying vec3 vNormal;
@@ -26,14 +26,16 @@ const AtmosphereShader = {
     varying vec3 vPosition;
     void main() {
       vec3 viewDir = normalize(-vPosition);
-      float rim = 1.0 - max(0.0, dot(vNormal, viewDir));
-      rim = pow(rim, 2.8);
-      
-      // Atmospheric glow is illuminated by the sunlight vector
+      // On BackSide, -dot(vNormal, viewDir) is 0.0 right at the outer silhouette edge
+      // and increases inward toward Earth's horizon, eliminating any hard circle cutoff.
+      float limbDepth = clamp(-dot(vNormal, viewDir), 0.0, 1.0);
+      float intensity = pow(smoothstep(0.0, 0.42, limbDepth), 2.2);
+
+      // Modulate by sunlight direction so the night side stays dark and natural
       float sunFacing = dot(vNormal, normalize(lightDirection));
-      float dayFactor = clamp(sunFacing * 0.7 + 0.4, 0.05, 1.0);
-      
-      gl_FragColor = vec4(color, rim * dayFactor * 0.75);
+      float dayFactor = clamp(sunFacing * 0.65 + 0.35, 0.02, 1.0);
+
+      gl_FragColor = vec4(color, intensity * dayFactor * 0.55);
     }
   `,
 };
@@ -442,23 +444,10 @@ function PhotorealisticGlobe({ reducedMotion }: { reducedMotion: boolean }) {
         />
       </mesh>
 
-      {/* 3. Outer Atmospheric Rayleigh Blue Scattering Halo */}
-      <mesh scale={[1.042, 1.042, 1.042]}>
+      {/* 3. Subtle Outer Atmospheric Rayleigh Glow (fades smoothly to 0 at edge) */}
+      <mesh scale={[1.032, 1.032, 1.032]}>
         <sphereGeometry args={[2.0, 48, 48]} />
         <primitive object={atmosphereMat} />
-      </mesh>
-
-      {/* 4. Soft Outer Horizon Haze */}
-      <mesh scale={[1.12, 1.12, 1.12]}>
-        <sphereGeometry args={[2.0, 32, 32]} />
-        <meshBasicMaterial
-          color="#0071E3"
-          transparent
-          opacity={0.035}
-          side={THREE.BackSide}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
       </mesh>
 
       {/* 5. Real 3D Satellite Models Orbiting Earth */}
