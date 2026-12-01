@@ -95,6 +95,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" style={{ colorScheme: 'light' }} suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -111,7 +117,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="antialiased bg-[#F2F0F7] text-[#3D3759] selection:bg-[#6D28D9] selection:text-white min-h-screen flex flex-col font-sans"
+        className="antialiased bg-[#EFF5FA] text-[#243B53] selection:bg-[#0284C7] selection:text-white min-h-screen flex flex-col font-sans"
       >
         <Navbar />
         <main className="flex-grow">{children}</main>

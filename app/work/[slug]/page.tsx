@@ -46,14 +46,14 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
   const videoData = getVideoData(project.slug);
 
   return (
-    <article className="pt-28 pb-24 min-h-screen bg-[#F2F0F7]">
+    <article className="pt-28 pb-24 min-h-screen bg-[#EFF5FA]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Navigation Back */}
         <div className="mb-8">
           <Link
             href="/#work"
-            className="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-[#6D678A] hover:text-[#5B21B6] transition-colors"
+            className="inline-flex items-center space-x-2 text-xs font-mono uppercase tracking-wider text-[#486581] hover:text-[#0369A1] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Flagship Projects</span>
@@ -61,9 +61,9 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         </div>
 
         {/* Case Study Header */}
-        <header className="space-y-4 pb-10 border-b border-[#DDD6EC]">
+        <header className="space-y-4 pb-10 border-b border-[#C8DCEB]">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-mono bg-[#EDE9FE] text-[#5B21B6] border border-[#DDD6EC] font-medium">
+            <span className="px-3 py-1 rounded-full text-xs font-mono bg-[#E0F2FE] text-[#0369A1] border border-[#C8DCEB] font-medium">
               {project.category}
             </span>
             {project.copyrightOrRef && (
@@ -73,11 +73,11 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-heading font-black text-[#1E1B2E] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-heading font-black text-[#0B192C] tracking-tight">
             {project.title}
           </h1>
 
-          <p className="text-lg sm:text-xl font-heading text-[#6D678A] leading-relaxed">
+          <p className="text-lg sm:text-xl font-heading text-[#486581] leading-relaxed">
             {project.subtitle}
           </p>
 
@@ -87,13 +87,13 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
               {project.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="p-3.5 rounded-xl bg-white border border-[#DDD6EC] shadow-xs"
+                  className="p-3.5 rounded-xl bg-white border border-[#C8DCEB] shadow-xs"
                 >
-                  <span className="text-[11px] font-mono text-[#6D678A] block uppercase">{m.label}</span>
-                  <span className="text-sm sm:text-base font-mono font-bold text-[#1E1B2E] block mt-0.5">
+                  <span className="text-[11px] font-mono text-[#486581] block uppercase">{m.label}</span>
+                  <span className="text-sm sm:text-base font-mono font-bold text-[#0B192C] block mt-0.5">
                     {m.value}
                   </span>
-                  {m.note && <span className="text-[10px] text-[#6D678A] block mt-0.5">{m.note}</span>}
+                  {m.note && <span className="text-[10px] text-[#486581] block mt-0.5">{m.note}</span>}
                 </div>
               ))}
             </div>
@@ -104,10 +104,10 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
         {videoData && (
           <section className="my-12">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-xs font-mono uppercase tracking-wider text-[#6D28D9] font-semibold">
+              <h2 className="text-xs font-mono uppercase tracking-wider text-[#0284C7] font-semibold">
                 Platform Demonstration &amp; Screen Recording
               </h2>
-              <span className="text-[11px] font-mono text-[#6D678A]">60 FPS Video Capture</span>
+              <span className="text-[11px] font-mono text-[#486581]">60 FPS Video Capture</span>
             </div>
             <ProjectVideoPlayer
               src={videoData.src}
@@ -122,33 +122,33 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           
           {/* 1. Real-World Problem */}
           <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#1E1B2E]">
+            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#0B192C]">
               1. The Real-World Problem
             </h2>
-            <p className="text-sm sm:text-base text-[#3D3759] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#243B53] leading-relaxed">
               {project.problemStatement}
             </p>
           </section>
 
           {/* 2. Technical Architecture & Constraints */}
           <section className="space-y-4">
-            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#1E1B2E]">
+            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#0B192C]">
               2. Technical Architecture &amp; System Design
             </h2>
-            <div className="p-5 rounded-2xl bg-white border border-[#DDD6EC] space-y-3 font-mono text-xs text-[#3D3759] whitespace-pre-line leading-relaxed shadow-xs">
+            <div className="p-5 rounded-2xl bg-white border border-[#C8DCEB] space-y-3 font-mono text-xs text-[#243B53] whitespace-pre-line leading-relaxed shadow-xs">
               {project.architectureOverview}
             </div>
           </section>
 
           {/* 3. Data Sources & Scientific Ingestion */}
           <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#1E1B2E]">
+            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#0B192C]">
               3. Data Sources &amp; Preprocessing
             </h2>
             <ul className="space-y-2">
               {project.dataSourcesAndProcessing.map((src, i) => (
-                <li key={i} className="flex items-start space-x-2.5 text-xs sm:text-sm text-[#3D3759]">
-                  <CheckCircle2 className="w-4 h-4 text-[#6D28D9] mt-0.5 shrink-0" />
+                <li key={i} className="flex items-start space-x-2.5 text-xs sm:text-sm text-[#243B53]">
+                  <CheckCircle2 className="w-4 h-4 text-[#0284C7] mt-0.5 shrink-0" />
                   <span>{src}</span>
                 </li>
               ))}
@@ -157,13 +157,13 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
           {/* 4. Numerical Algorithms & Approach */}
           <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#1E1B2E]">
+            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#0B192C]">
               4. Algorithms &amp; Numerical Formulations
             </h2>
             <ul className="space-y-2">
               {project.algorithmsAndApproach.map((algo, i) => (
-                <li key={i} className="flex items-start space-x-2.5 text-xs sm:text-sm text-[#3D3759]">
-                  <span className="font-mono text-xs text-[#6D28D9] font-bold mt-0.5 shrink-0">
+                <li key={i} className="flex items-start space-x-2.5 text-xs sm:text-sm text-[#243B53]">
+                  <span className="font-mono text-xs text-[#0284C7] font-bold mt-0.5 shrink-0">
                     [{i + 1}]
                   </span>
                   <span>{algo}</span>
@@ -174,14 +174,14 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
           {/* 5. Implementation Challenges */}
           <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#1E1B2E]">
+            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#0B192C]">
               5. Core Engineering Challenges Overcome
             </h2>
             <div className="grid grid-cols-1 gap-3">
               {project.engineeringChallenges.map((challenge, i) => (
                 <div
                   key={i}
-                  className="p-4 rounded-xl bg-white border border-[#DDD6EC] text-xs sm:text-sm text-[#3D3759] leading-relaxed shadow-xs"
+                  className="p-4 rounded-xl bg-white border border-[#C8DCEB] text-xs sm:text-sm text-[#243B53] leading-relaxed shadow-xs"
                 >
                   {challenge}
                 </div>
@@ -191,23 +191,23 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
           {/* 6. Results and Validation */}
           <section className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#1E1B2E]">
+            <h2 className="text-xl sm:text-2xl font-heading font-bold text-[#0B192C]">
               6. Results &amp; Scientific Validation
             </h2>
-            <p className="text-xs sm:text-sm text-[#3D3759] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#243B53] leading-relaxed">
               {project.resultsAndValidation}
             </p>
           </section>
 
           {/* 7. Lessons Learned & Future Roadmap */}
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#DDD6EC]">
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[#C8DCEB]">
             <div className="space-y-3">
-              <h3 className="text-base font-heading font-bold text-[#1E1B2E]">
+              <h3 className="text-base font-heading font-bold text-[#0B192C]">
                 Key Engineering Lessons Learned
               </h3>
               <ul className="space-y-2">
                 {project.lessonsLearned.map((lesson, i) => (
-                  <li key={i} className="text-xs text-[#6D678A] leading-relaxed">
+                  <li key={i} className="text-xs text-[#486581] leading-relaxed">
                     • {lesson}
                   </li>
                 ))}
@@ -215,12 +215,12 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-base font-heading font-bold text-[#1E1B2E]">
+              <h3 className="text-base font-heading font-bold text-[#0B192C]">
                 Future Technical Roadmap
               </h3>
               <ul className="space-y-2">
                 {project.futureRoadmap.map((item, i) => (
-                  <li key={i} className="text-xs text-[#6D678A] leading-relaxed">
+                  <li key={i} className="text-xs text-[#486581] leading-relaxed">
                     • {item}
                   </li>
                 ))}
@@ -229,15 +229,15 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           </section>
 
           {/* Technologies Used Grid */}
-          <section className="pt-8 border-t border-[#DDD6EC]">
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[#6D678A] mb-3">
+          <section className="pt-8 border-t border-[#C8DCEB]">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[#486581] mb-3">
               Complete Technologies &amp; Standards
             </h3>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="px-3 py-1 rounded-lg text-xs font-mono bg-white border border-[#DDD6EC] text-[#1E1B2E]"
+                  className="px-3 py-1 rounded-lg text-xs font-mono bg-white border border-[#C8DCEB] text-[#0B192C]"
                 >
                   {tech}
                 </span>
@@ -249,14 +249,14 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
           <div className="pt-8 flex items-center justify-between">
             <Link
               href="/#work"
-              className="inline-flex items-center space-x-1.5 text-xs font-medium text-[#6D28D9] hover:underline"
+              className="inline-flex items-center space-x-1.5 text-xs font-medium text-[#0284C7] hover:underline"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to all projects</span>
             </Link>
             <Link
               href="/#contact"
-              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#5B21B6] hover:bg-[#6D28D9] text-white transition-colors"
+              className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-full text-xs font-semibold bg-[#0369A1] hover:bg-[#0284C7] text-white transition-colors"
             >
               <span>Discuss this architecture</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

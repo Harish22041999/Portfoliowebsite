@@ -4,15 +4,15 @@
 
 :root {
   color-scheme: light;
-  --bg-primary: #F2F0F7;
-  --bg-secondary: #EAE6F4;
+  --bg-primary: #EFF5FA;
+  --bg-secondary: #E4EEF7;
   --bg-elevated: #FFFFFF;
-  --text-headline: #1E1B2E;
-  --text-body: #3D3759;
-  --text-secondary: #6D678A;
-  --accent: #6D28D9;
-  --border: #DDD6EC;
-  --grid-line: rgba(109, 40, 217, 0.045);
+  --text-headline: #0B192C;
+  --text-body: #243B53;
+  --text-secondary: #486581;
+  --accent: #0284C7;
+  --border: #C8DCEB;
+  --grid-line: rgba(2, 132, 199, 0.045);
 }
 
 html {
@@ -35,7 +35,7 @@ html {
 body {
   background-color: var(--bg-primary);
   color: var(--text-body);
-  font-family: "Inter", "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -59,12 +59,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(109, 40, 217, 0.22);
+  background: rgba(2, 132, 199, 0.25);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(109, 40, 217, 0.4);
+  background: rgba(2, 132, 199, 0.45);
 }
 
 /* Clean focus visible ring */

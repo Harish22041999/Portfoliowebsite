@@ -7,75 +7,75 @@ import { ArrowUpRight, Satellite, Cpu, Waves, Sparkles, Plane } from 'lucide-rea
 export function AboutSection() {
   const pillars = [
     {
-      icon: <Satellite className="w-5 h-5 text-[#6D28D9]" />,
+      icon: <Satellite className="w-5 h-5 text-[#0284C7]" />,
       title: 'Earth Observation',
       summary: 'Sentinel-1/2, PlanetScope, Landsat, SAR interferometry, and multispectral analysis.',
     },
     {
-      icon: <Cpu className="w-5 h-5 text-[#6D28D9]" />,
+      icon: <Cpu className="w-5 h-5 text-[#0284C7]" />,
       title: 'Spatial Software Engineering',
       summary: 'TypeScript, Python, WebGL/Three.js, MapLibre GL, and high-performance WebGIS platforms.',
     },
     {
-      icon: <Waves className="w-5 h-5 text-[#6D28D9]" />,
+      icon: <Waves className="w-5 h-5 text-[#0284C7]" />,
       title: 'Hydrological Modeling',
       summary: 'SWAT, MODFLOW-6, 2D shallow water hydrodynamic computation, and SUFI-2 calibration.',
     },
     {
-      icon: <Sparkles className="w-5 h-5 text-[#6D28D9]" />,
+      icon: <Sparkles className="w-5 h-5 text-[#0284C7]" />,
       title: 'Geospatial AI',
       summary: 'Spatial machine learning, Object-Based Image Analysis (OBIA), and automated data pipelines.',
     },
     {
-      icon: <Plane className="w-5 h-5 text-[#6D28D9]" />,
+      icon: <Plane className="w-5 h-5 text-[#0284C7]" />,
       title: 'UAV & Field Intelligence',
       summary: 'DGCA-licensed drone pilot (valid 2034), aerial photogrammetry, and RTK GPS ground control.',
     },
   ];
 
   return (
-    <section id="about" className="py-24 sm:py-32 border-b border-[#DDD6EC] bg-[#F2F0F7]">
+    <section id="about" className="py-24 sm:py-32 border-b border-[#C8DCEB] bg-[#EFF5FA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
           {/* Left Column: Biography Narrative */}
           <div className="lg:col-span-6 space-y-6">
-            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-[#6D28D9] font-semibold block">
+            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-[#0284C7] font-semibold block">
               CAREER NARRATIVE
             </span>
 
-            <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-[#1E1B2E] leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-[#0B192C] leading-tight">
               Scientist by Training. Engineer by Practice.
             </h2>
 
             {/* Concise biography */}
-            <p className="text-base sm:text-lg text-[#3D3759] font-normal leading-relaxed pt-2">
+            <p className="text-base sm:text-lg text-[#243B53] font-normal leading-relaxed pt-2">
               My work bridges Earth science and modern software engineering. With a PhD in Remote Sensing &amp; GIS from Tamil Nadu Agricultural University, my journey evolved from agricultural physics and field ground-truthing to hydrodynamic digital twins, commercial UAV photogrammetry, and cloud-native spatial computing. Today, as Senior GIS Analyst at Dronix Technologies, I architect the spatial algorithms and interactive web graphics that transform planetary data into real-world decisions.
             </p>
 
             {/* Career Arc Flow */}
-            <div className="pt-4 border-t border-[#DDD6EC]">
-              <span className="text-[10px] font-mono uppercase text-[#6D678A] block mb-2 font-semibold">
+            <div className="pt-4 border-t border-[#C8DCEB]">
+              <span className="text-[10px] font-mono uppercase text-[#486581] block mb-2 font-semibold">
                 EVOLUTIONARY TRAJECTORY
               </span>
-              <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono text-[#6D678A]">
-                <span className="text-[#1E1B2E]">Agro-Science</span>
+              <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono text-[#486581]">
+                <span className="text-[#0B192C]">Agro-Science</span>
                 <span>→</span>
-                <span className="text-[#1E1B2E]">Remote Sensing</span>
+                <span className="text-[#0B192C]">Remote Sensing</span>
                 <span>→</span>
-                <span className="text-[#1E1B2E]">Hydrological Physics</span>
+                <span className="text-[#0B192C]">Hydrological Physics</span>
                 <span>→</span>
-                <span className="text-[#1E1B2E]">Geospatial Engineering</span>
+                <span className="text-[#0B192C]">Geospatial Engineering</span>
                 <span>→</span>
-                <span className="text-[#6D28D9] font-bold">Spatial AI Software</span>
+                <span className="text-[#0284C7] font-bold">Spatial AI Software</span>
               </div>
             </div>
 
             <div className="pt-2">
               <Link
                 href="/resume"
-                className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#6D28D9] hover:underline"
+                className="inline-flex items-center space-x-1.5 text-xs font-semibold text-[#0284C7] hover:underline"
               >
                 <span>View Full Career Experience &amp; Leadership</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -85,7 +85,7 @@ export function AboutSection() {
 
           {/* Right Column: 5 Compact Elegant Pillars */}
           <div className="lg:col-span-6 space-y-3">
-            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-[#6D678A] block mb-4 font-semibold">
+            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-[#486581] block mb-4 font-semibold">
               CORE DOMAIN CAPABILITIES
             </span>
 
@@ -93,16 +93,16 @@ export function AboutSection() {
               {pillars.map((pillar, i) => (
                 <div
                   key={i}
-                  className="p-4 sm:p-5 rounded-2xl border border-[#DDD6EC] bg-white flex items-start space-x-4 hover:border-[#6D28D9]/40 transition-colors shadow-xs"
+                  className="p-4 sm:p-5 rounded-2xl border border-[#C8DCEB] bg-white flex items-start space-x-4 hover:border-[#0284C7]/40 transition-colors shadow-xs"
                 >
-                  <div className="p-2.5 rounded-xl bg-[#EDE9FE] shrink-0 mt-0.5">
+                  <div className="p-2.5 rounded-xl bg-[#E0F2FE] shrink-0 mt-0.5">
                     {pillar.icon}
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-base font-heading font-bold text-[#1E1B2E]">
+                    <h3 className="text-base font-heading font-bold text-[#0B192C]">
                       {pillar.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#6D678A] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#486581] leading-relaxed">
                       {pillar.summary}
                     </p>
                   </div>
@@ -113,7 +113,7 @@ export function AboutSection() {
             <div className="pt-2 text-right">
               <Link
                 href="/resume"
-                className="inline-flex items-center space-x-1 text-xs font-mono text-[#6D678A] hover:text-[#5B21B6]"
+                className="inline-flex items-center space-x-1 text-xs font-mono text-[#486581] hover:text-[#0369A1]"
               >
                 <span>View Full Technical Skill Matrix</span>
                 <ArrowUpRight className="w-3 h-3" />

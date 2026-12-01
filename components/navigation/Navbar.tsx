@@ -28,8 +28,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/85 backdrop-blur-md border-b border-[#DDD6EC] py-3.5 shadow-sm'
-          : 'bg-[#F2F0F7]/70 backdrop-blur-sm py-5'
+          ? 'bg-white/90 backdrop-blur-md border-b border-[#C8DCEB] py-3.5 shadow-sm'
+          : 'bg-[#EFF5FA]/75 backdrop-blur-md py-5 border-b border-[#C8DCEB]/40'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,8 +40,8 @@ export function Navbar() {
             href="/"
             className="flex items-center space-x-2 group focus-visible:outline-hidden"
           >
-            <span className="font-heading font-black tracking-wider text-sm sm:text-base text-[#1E1B2E]">
-              HARISH <span className="text-[#6D28D9]">/</span> GEOAI
+            <span className="font-heading font-bold tracking-wider text-sm sm:text-base text-[#0B192C]">
+              HARISH <span className="text-[#0284C7]">/</span> GEOAI
             </span>
           </Link>
 
@@ -51,7 +51,7 @@ export function Navbar() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-xs font-medium tracking-wide text-[#6D678A] hover:text-[#1E1B2E] transition-colors"
+                className="text-xs font-medium tracking-wide text-[#486581] hover:text-[#0B192C] transition-colors"
               >
                 {item.label}
               </Link>
@@ -62,14 +62,14 @@ export function Navbar() {
           <div className="hidden sm:flex items-center space-x-3">
             <Link
               href="/resume"
-              className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#DDD6EC] bg-white/90 text-[#1E1B2E] hover:border-[#6D28D9]/50 transition-all"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#C8DCEB] bg-white/95 text-[#0B192C] hover:border-[#0284C7]/60 transition-all"
             >
-              <FileText className="w-3.5 h-3.5 text-[#6D28D9]" />
+              <FileText className="w-3.5 h-3.5 text-[#0284C7]" />
               <span>Resume</span>
             </Link>
             <Link
               href="/#contact"
-              className="inline-flex items-center space-x-1 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#5B21B6] text-white hover:bg-[#6D28D9] transition-colors shadow-sm"
+              className="inline-flex items-center space-x-1 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#0369A1] text-white hover:bg-[#0284C7] transition-colors shadow-sm"
             >
               <span>Get in Touch</span>
               <ArrowUpRight className="w-3 h-3" />
@@ -81,7 +81,7 @@ export function Navbar() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               type="button"
-              className="p-2 rounded-lg text-[#1E1B2E] hover:bg-[#EAE6F4]"
+              className="p-2 rounded-lg text-[#0B192C] hover:bg-[#DCEBF7]"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -93,14 +93,14 @@ export function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="sm:hidden bg-white border-b border-[#DDD6EC] px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top duration-200">
+        <div className="sm:hidden bg-white border-b border-[#C8DCEB] px-4 pt-3 pb-6 shadow-xl animate-in slide-in-from-top duration-200">
           <nav className="flex flex-col space-y-3">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium py-2 border-b border-[#DDD6EC]/60 text-[#1E1B2E]"
+                className="text-sm font-medium py-2 border-b border-[#C8DCEB]/60 text-[#0B192C]"
               >
                 {item.label}
               </Link>
@@ -109,15 +109,15 @@ export function Navbar() {
               <Link
                 href="/resume"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center space-x-2 w-full py-2.5 rounded-lg text-xs font-medium border border-[#DDD6EC] bg-[#F2F0F7] text-[#1E1B2E]"
+                className="flex items-center justify-center space-x-2 w-full py-2.5 rounded-lg text-xs font-medium border border-[#C8DCEB] bg-[#EFF5FA] text-[#0B192C]"
               >
-                <FileText className="w-4 h-4 text-[#6D28D9]" />
+                <FileText className="w-4 h-4 text-[#0284C7]" />
                 <span>View Full Resume</span>
               </Link>
               <Link
                 href="/#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center space-x-1.5 w-full py-2.5 rounded-lg text-xs font-semibold bg-[#5B21B6] text-white"
+                className="flex items-center justify-center space-x-1.5 w-full py-2.5 rounded-lg text-xs font-semibold bg-[#0369A1] text-white"
               >
                 <span>Get in Touch</span>
                 <ArrowUpRight className="w-4 h-4" />

@@ -7,8 +7,8 @@ import * as THREE from 'three';
 // Atmospheric Rim Scattering Shader (Smooth Rayleigh Blue Glow fading cleanly to zero at outer edge)
 const AtmosphereShader = {
   uniforms: {
-    color: { value: new THREE.Color('#60a5fa') },
-    lightDirection: { value: new THREE.Vector3(5.5, 2.5, 4.8).normalize() },
+    color: { value: new THREE.Color('#38bdf8') },
+    lightDirection: { value: new THREE.Vector3(4.2, 2.2, 6.2).normalize() },
   },
   vertexShader: `
     varying vec3 vNormal;
@@ -165,7 +165,7 @@ function DelicateOrbit({
       ctx.quadraticCurveTo(pillX, pillY, pillX + r, pillY);
       ctx.closePath();
 
-      ctx.fillStyle = 'rgba(15, 13, 32, 0.82)';
+      ctx.fillStyle = 'rgba(9, 21, 38, 0.85)';
       ctx.fill();
       ctx.lineWidth = 3;
       ctx.strokeStyle = color;
@@ -576,21 +576,21 @@ function EarthLoadingCard() {
 
   return (
     <div className="w-full h-[450px] sm:h-[550px] lg:h-full lg:min-h-[720px] flex items-center justify-center p-4">
-      <div className="w-72 max-w-[85vw] p-6 rounded-2xl border border-[#DDD6EC] bg-white/95 backdrop-blur-md space-y-3.5 shadow-xl">
+      <div className="w-72 max-w-[85vw] p-6 rounded-2xl border border-[#C8DCEB] bg-white/95 backdrop-blur-md space-y-3.5 shadow-xl">
         <div className="flex items-center justify-between text-xs font-mono">
-          <span className="text-[#6D678A] uppercase tracking-wider text-[11px]">Loading 3D Earth</span>
-          <span className="text-[#6D28D9] font-bold">{percent}%</span>
+          <span className="text-[#486581] uppercase tracking-wider text-[11px]">Loading 3D Earth</span>
+          <span className="text-[#0284C7] font-bold">{percent}%</span>
         </div>
         
         {/* Progress Bar */}
-        <div className="w-full h-1.5 bg-[#EAE6F4] rounded-full overflow-hidden border border-[#DDD6EC]">
+        <div className="w-full h-1.5 bg-[#E0F2FE] rounded-full overflow-hidden border border-[#C8DCEB]">
           <div
-            className="h-full bg-gradient-to-r from-[#5B21B6] to-[#7C3AED] rounded-full transition-all duration-100 ease-out"
+            className="h-full bg-gradient-to-r from-[#0369A1] to-[#38BDF8] rounded-full transition-all duration-100 ease-out"
             style={{ width: `${percent}%` }}
           />
         </div>
 
-        <div className="text-[10px] font-mono text-[#6D678A] flex justify-between">
+        <div className="text-[10px] font-mono text-[#486581] flex justify-between">
           <span>INITIALIZING SPATIAL TWIN</span>
           <span>NASA BLUE MARBLE</span>
         </div>
@@ -650,7 +650,7 @@ export function RealisticEarth() {
             position={[-9, 5.5, -20]}
             scale={1.2}
             rotation={[0.5, 0.9, -0.3]}
-            coreColor="#c084fc"
+            coreColor="#60a5fa"
             armColor="#38bdf8"
           />
           <DistantGalaxy
@@ -658,16 +658,16 @@ export function RealisticEarth() {
             scale={0.95}
             rotation={[-0.4, 1.2, 0.5]}
             coreColor="#fbbf24"
-            armColor="#818cf8"
+            armColor="#38bdf8"
           />
 
           {/* Soft natural ambient fill representing space background */}
-          <ambientLight intensity={0.28} color="#9ec5e8" />
+          <ambientLight intensity={0.34} color="#bae6fd" />
 
-          {/* Physical Sun Directional Light (illuminates ~65% of the visible hemisphere) */}
+          {/* Physical Sun Directional Light angled front-right so Asia & Indian Ocean stay vividly illuminated */}
           <directionalLight
-            position={[5.5, 2.5, 4.8]}
-            intensity={2.1}
+            position={[4.2, 2.2, 6.2]}
+            intensity={2.25}
             color="#fffaf0"
           />
 
